@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2e7d5b" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Mahalle İttifakı — Online Ortaklık & Dijital İmza Portalı (REF-13)</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf3ee;
+      --text: #16261f;
+      --muted: #556b60;
+      --primary: #2e7d5b;
+      --primary-glow: rgba(46, 125, 91, 0.22);
+      --border: #cde0d6;
+      --danger: #c53030;
+    }
+
+    [data-theme="lady"] {
+      --bg: #f8f4fb;
+      --surface: #ffffff;
+      --surface-alt: #f1e6fa;
+      --text: #241333;
+      --muted: #694d80;
+      --primary: #8a2be2;
+      --primary-glow: rgba(138, 43, 226, 0.28);
+      --border: #dec7f5;
+    }
+
+    [data-theme="boy"] {
+      --bg: #f2f5fb;
+      --surface: #ffffff;
+      --surface-alt: #e4ecfa;
+      --text: #0d1b36;
+      --muted: #495d82;
+      --primary: #10429e;
+      --primary-glow: rgba(16, 66, 158, 0.25);
+      --border: #c5d6f5;
+    }
+
+    [data-mode="dark"] {
+      --bg: #0c1210;
+      --surface: #141e1b;
+      --surface-alt: #1b2824;
+      --text: #edf5f1;
+      --muted: #98b0a5;
+      --border: #263832;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23888888' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpolygon points='28,2 54,17 54,47 28,62 2,47 2,17'/%3E%3Cpolygon points='28,50 54,65 54,95 28,110 2,95 2,65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 56px 97px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .logo-hex {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    .brand h1 { font-size: 1.15rem; font-weight: 800; }
+    .brand span { font-size: 0.74rem; color: var(--muted); display: block; }
+
+    .controls { display: flex; align-items: center; gap: 6px; }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active { background: var(--primary); color: #fff; }
+
+    .circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .motto-bar {
+      text-align: center;
+      background: var(--surface-alt);
+      border: 1px dashed var(--primary);
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+
+    .card h2 {
+      font-size: 1.02rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ref-badge {
+      font-family: monospace;
+      background: var(--bg);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .benefit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .benefit-grid { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .benefit-box strong { color: var(--primary); display: block; margin-bottom: 4px; font-size: 0.88rem; }
+
+    .role-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+
+    .role-pill {
+      flex: 1;
+      min-width: 145px;
+      padding: 12px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .role-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 14px var(--primary-glow);
+    }
+
+    .field-group { margin-bottom: 12px; }
+    .field-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+
+    input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--primary); }
+
+    .quota-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .q-pill {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .q-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .sig-wrapper {
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      background: #ffffff;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    canvas#sigCanvas {
+      width: 100%;
+      height: 130px;
+      display: block;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .sig-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .btn-outline {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      flex: 1;
+    }
+
+    .cert-box {
+      border: 2px solid var(--primary);
+      background: var(--surface-alt);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .cert-details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: left;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      margin: 12px 0;
+    }
+
+    .sig-preview {
+      max-height: 64px;
+      border-bottom: 1px solid var(--border);
+      margin-top: 6px;
+      background: #fff;
+      border-radius: 6px;
+      padding: 4px;
+    }
+
+    .hash-line {
+      font-family: monospace;
+      font-size: 0.7rem;
+      word-break: break-all;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .hidden { display: none; }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px 42px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <header>
+      <div class="brand">
+        <div class="logo-hex">HB</div>
+        <div>
+          <h1 data-i18n="title">Online Mahalle İttifakı Portalı</h1>
+          <span data-i18n="sub">Hadibill.com & Hadibil.com • 2 Dakikada Dijital Katılım</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="pill-group">
+          <button class="pill-btn active" onclick="setTheme('cagla', this)">Çağla</button>
+          <button class="pill-btn" onclick="setTheme('lady', this)">Lady</button>
+          <button class="pill-btn" onclick="setTheme('boy', this)">Boy</button>
+        </div>
+        <button class="circle-btn" onclick="toggleMode()" title="Gece / Gündüz">◐</button>
+        <button class="circle-btn" onclick="toggleLang()" id="langBtn">TR</button>
+      </div>
+    </header>
+
+    <div class="motto-bar" data-i18n="motto">
+      "İhtiyacıma evet, yetere evet, israfa hayır." — Yüz Yüze Görüşme Gerektirmeyen Online Katılım
+    </div>
+
+    <div class="card">
+      <h2>
+        <span data-i18n="howTitle">🌐 Sistem İnternet Üzerinden Nasıl Çalışır?</span>
+        <span class="ref-badge">30 GÜN ÜCRETSİZ</span>
+      </h2>
+      <div class="benefit-grid">
+        <div class="benefit-box" id="boxCafeInfo">
+          <strong>☕ Mahalle Kafeleri (Hadibill.com)</strong>
+          Masalarınıza koyacağınız QR kartlarla gruplar hesabını saniyeler içinde bölüşür. Çıkışta müşteriye mahalle esnafı bileti verilir; üreticiden gelenler de ikram kahveyle geri döner.
+        </div>
+        <div class="benefit-box" id="boxMakerInfo">
+          <strong>🌰 Yerel Üretici & Esnaf (Hadibil.com)</strong>
+          Kafeden çıkan komşularınız ürününüzle ilgili 3 kısa soruyu bilir ve dükkanınızda %10–%15 indirim kazanır. Kodu telefonunuzdan tek tuşla onaylarsınız.
+        </div>
+      </div>
+      <div style="font-size:0.78rem; color:var(--muted); line-height:1.45;" id="charterMini">
+        <strong>Temel Şartlar:</strong> Borç, kredi veya faiz yoktur. Her işletme kendi satışını doğrudan kasasından tahsil eder. Üreticiler günlük israf önleyici kota sınırını dilediği an değiştirebilir.
+      </div>
+    </div>
+
+    <div class="card" id="onboardingFormCard">
+      <h2>
+        <span data-i18n="formTitle">✍️ Online Katılım & Dijital İmza</span>
+        <span class="ref-badge">SSICORE • DORYTIMER</span>
+      </h2>
+
+      <div class="role-pills">
+        <div class="role-pill active" id="role-cafe" onclick="selectRole('cafe')" data-i18n="roleCafe">
+          ☕ Mahalle Kafesi / Restoranı
+        </div>
+        <div class="role-pill" id="role-maker" onclick="selectRole('maker')" data-i18n="roleMaker">
+          🌰 Yerel Üretici / Kuruyemiş / Bahçe
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lblBiz">İşletme / Marka Adı *</label>
+        <input type="text" id="bizName" placeholder="Örn: Başakşehir Kafe veya Özkan Kuruyemiş" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lblAuth">Yetkili Adı Soyadı *</label>
+        <input type="text" id="authName" placeholder="Örn: Mehmet Demir" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lblContact">WhatsApp veya E-posta Adresi *</label>
+        <input type="text" id="contactInfo" placeholder="Örn: +90 5XX XXX XX XX veya info@isletme.com" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lblCity">İlçe / Mahalle / Şehir *</label>
+        <input type="text" id="cityDistrict" placeholder="Örn: Başakşehir, İstanbul veya Islington, London" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" id="quotaLabel">Günlük Kota / Masa Kapasitesi Seçimi</label>
+        <div class="quota-pills" id="quotaOptions">
+          <span class="q-pill active" onclick="setQuota(this, '1-10 Masa QR')">1–10 Masa QR</span>
+          <span class="q-pill" onclick="setQuota(this, '11-25 Masa QR')">11–25 Masa QR</span>
+          <span class="q-pill" onclick="setQuota(this, '25+ Masa QR')">25+ Masa QR</span>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" data-i18n="lblSig">Yetkili Dijital İmzası (Parmağınızla veya Fareyle Çizin) *</label>
+        <div class="sig-wrapper">
+          <canvas id="sigCanvas"></canvas>
+        </div>
+        <div class="sig-toolbar">
+          <span data-i18n="sigHint">Yukarıdaki kutuya imzanızı atarak katılım şartlarını onaylamış olursunuz.</span>
+          <button type="button" class="btn-outline" style="flex:0; padding:4px 10px;" onclick="clearSignature()" data-i18n="clearSig">Temizle</button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="completeDigitalContract()" data-i18n="signSubmitBtn">
+        Dijital Sözleşmeyi İmzala & REF-13 Sertifikası Oluştur
+      </button>
+    </div>
+
+    <div class="card hidden" id="certificateCard">
+      <div class="cert-box">
+        <div style="font-size:2rem;">📜✅</div>
+        <h3 data-i18n="certTitle">MAHALLE İTTİFAKI KURUCU ORTAKLIK SERTİFİKASI</h3>
+        <div style="margin:8px 0;">
+          <span class="ref-badge" style="font-size:0.95rem;" id="certRefCode">REF-13-CERT</span>
+        </div>
+
+        <div class="cert-details" id="certBody"></div>
+
+        <div class="action-row">
+          <a id="btnSendWa" class="btn-outline" target="_blank" rel="noopener" data-i18n="sendWa">WhatsApp ile Onayla</a>
+          <a id="btnSendMail" class="btn-outline" data-i18n="sendMail">E-posta ile Gönder</a>
+        </div>
+        <div class="action-row">
+          <button class="btn-outline" onclick="copyCertSummary()" data-i18n="copyCert">Sertifika Metnini Kopyala</button>
+          <button class="btn-outline" onclick="window.print()" data-i18n="printCert">PDF / Yazdır</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <div><strong>Hadibill.com & Hadibil.com</strong> — AtlasVerse Digitalia Group Ltd (London, UK)</div>
+      <div style="margin-top:6px;">
+        Kurumsal İletişim: <a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a> |
+        <a href="#top">Başa Dön ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı Çık">↑</button>
+
+  <script>
+    let lang = navigator.language.startsWith("tr") ? "tr" : "en";
+    let role = "cafe";
+    let quota = "1-10 Masa QR";
+    let hasSigned = false;
+    let certShareText = "";
+
+    const canvas = document.getElementById("sigCanvas");
+    const ctx = canvas.getContext("2d");
+    let drawing = false;
+
+    function resizeCanvas() {
+      const ratio = Math.max(window.devicePixelRatio || 1, 1);
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0) return;
+      canvas.width = rect.width * ratio;
+      canvas.height = rect.height * ratio;
+      ctx.scale(ratio, ratio);
+      ctx.lineWidth = 2.4;
+      ctx.lineCap = "round";
+      ctx.strokeStyle = "#16261f";
+    }
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    canvas.addEventListener("mousedown", (e) => { drawing = true; hasSigned = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); });
+    canvas.addEventListener("mousemove", (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); });
+    window.addEventListener("mouseup", () => { drawing = false; });
+
+    canvas.addEventListener("touchstart", (e) => { drawing = true; hasSigned = true; const p = getPos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); }, { passive: true });
+    canvas.addEventListener("touchmove", (e) => { if (!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); }, { passive: true });
+    canvas.addEventListener("touchend", () => { drawing = false; });
+
+    function clearSignature() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      hasSigned = false;
+    }
+
+    async function computeSha256(message) {
+      const msgBuffer = new TextEncoder().encode(message);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", msgBuffer);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function selectRole(selected) {
+      role = selected;
+      document.getElementById("role-cafe").classList.toggle("active", role === "cafe");
+      document.getElementById("role-maker").classList.toggle("active", role === "maker");
+
+      const qBox = document.getElementById("quotaOptions");
+      if (role === "cafe") {
+        quota = "1-10 Masa QR";
+        qBox.innerHTML = `
+          <span class="q-pill active" onclick="setQuota(this, '1-10 Masa QR')">1–10 Masa QR</span>
+          <span class="q-pill" onclick="setQuota(this, '11-25 Masa QR')">11–25 Masa QR</span>
+          <span class="q-pill" onclick="setQuota(this, '25+ Masa QR')">25+ Masa QR</span>
+        `;
+      } else {
+        quota = "%10 İndirim • 15 Kota/Gün";
+        qBox.innerHTML = `
+          <span class="q-pill active" onclick="setQuota(this, '%10 İndirim • 15 Kota/Gün')">%10 • 15 Kota/Gün</span>
+          <span class="q-pill" onclick="setQuota(this, '%15 İndirim • 10 Kota/Gün')">%15 • 10 Kota/Gün</span>
+          <span class="q-pill" onclick="setQuota(this, 'Tadım İkramı • 20 Kota/Gün')">Tadım İkramı • 20 Kota</span>
+        `;
+      }
+    }
+
+    function setQuota(el, val) {
+      el.parentElement.querySelectorAll(".q-pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      quota = val;
+    }
+
+    function setTheme(theme, btn) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.querySelectorAll(".pill-group .pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function toggleMode() {
+      const cur = document.documentElement.getAttribute("data-mode");
+      document.documentElement.setAttribute("data-mode", cur === "light" ? "dark" : "light");
+    }
+
+    const dict = {
+      tr: {
+        title: "Online Mahalle İttifakı Portalı",
+        sub: "Hadibill.com & Hadibil.com • 2 Dakikada Dijital Katılım",
+        motto: '"İhtiyacıma evet, yetere evet, israfa hayır." — Yüz Yüze Görüşme Gerektirmeyen Online Katılım',
+        howTitle: "🌐 Sistem İnternet Üzerinden Nasıl Çalışır?",
+        formTitle: "✍️ Online Katılım & Dijital İmza",
+        roleCafe: "☕ Mahalle Kafesi / Restoranı",
+        roleMaker: "🌰 Yerel Üretici / Kuruyemiş / Bahçe",
+        lblBiz: "İşletme / Marka Adı *",
+        lblAuth: "Yetkili Adı Soyadı *",
+        lblContact: "WhatsApp veya E-posta Adresi *",
+        lblCity: "İlçe / Mahalle / Şehir *",
+        lblSig: "Yetkili Dijital İmzası (Parmağınızla veya Fareyle Çizin) *",
+        sigHint: "Yukarıdaki kutuya imzanızı atarak katılım şartlarını onaylamış olursunuz.",
+        clearSig: "Temizle",
+        signSubmitBtn: "Dijital Sözleşmeyi İmzala & REF-13 Sertifikası Oluştur",
+        certTitle: "MAHALLE İTTİFAKI KURUCU ORTAKLIK SERTİFİKASI",
+        sendWa: "WhatsApp ile Onayla",
+        sendMail: "E-posta ile Gönder",
+        copyCert: "Sertifika Metnini Kopyala",
+        printCert: "PDF / Yazdır"
+      },
+      en: {
+        title: "Online Neighbourhood Alliance Portal",
+        sub: "Hadibill.com & Hadibil.com • 2-Minute Digital Onboarding",
+        motto: '"Yes to my need, yes to enough, no to waste." — 100% Online Self-Service Onboarding',
+        howTitle: "🌐 How Digital Onboarding Works",
+        formTitle: "✍️ Online Agreement & Digital Signature",
+        roleCafe: "☕ Neighbourhood Café / Bistro",
+        roleMaker: "🌰 Local Maker / Roaster / Farm Shop",
+        lblBiz: "Business / Brand Name *",
+        lblAuth: "Authorised Representative *",
+        lblContact: "WhatsApp or Email Address *",
+        lblCity: "District / Neighbourhood / City *",
+        lblSig: "Authorised Digital Signature (Draw with Finger or Mouse) *",
+        sigHint: "By signing above, you accept the transparent, interest-free Neighbourhood Alliance Charter.",
+        clearSig: "Clear",
+        signSubmitBtn: "Sign Digital Agreement & Generate REF-13 Certificate",
+        certTitle: "NEIGHBOURHOOD ALLIANCE FOUNDING PARTNER CERTIFICATE",
+        sendWa: "Confirm via WhatsApp",
+        sendMail: "Send via Email",
+        copyCert: "Copy Certificate Text",
+        printCert: "Save PDF / Print"
+      }
+    };
+
+    function toggleLang() {
+      lang = lang === "tr" ? "en" : "tr";
+      document.getElementById("langBtn").textContent = lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[lang][k]) el.textContent = dict[lang][k];
+      });
+    }
+
+    async function completeDigitalContract() {
+      const biz = document.getElementById("bizName").value.trim();
+      const auth = document.getElementById("authName").value.trim();
+      const contact = document.getElementById("contactInfo").value.trim();
+      const city = document.getElementById("cityDistrict").value.trim();
+
+      if (!biz || !auth || !contact || !city) {
+        alert(lang === "tr" ? "Lütfen tüm zorunlu (*) alanları doldurun." : "Please fill in all required (*) fields.");
+        return;
+      }
+      if (!hasSigned) {
+        alert(lang === "tr" ? "Lütfen imza kutusuna dijital imzanızı atın." : "Please draw your digital signature in the box.");
+        return;
+      }
+
+      const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let ref13 = "REF-13-";
+      for (let i = 0; i < 6; i++) ref13 += chars[Math.floor(Math.random() * chars.length)];
+
+      const timestamp = new Date().toISOString();
+      const roleLabel = role === "cafe" ? "Mahalle Kafesi / Restoranı (Hadibill QR)" : "Yerel Üretici / Esnaf (Hadibil)";
+      const sigDataUrl = canvas.toDataURL("image/png");
+      const shaHash = await computeSha256(`${ref13}|${biz}|${auth}|${contact}|${city}|${quota}|${timestamp}`);
+
+      const record = { ref13, roleLabel, biz, auth, contact, city, quota, timestamp, shaHash };
+      localStorage.setItem(`hadibill_contract_${ref13}`, JSON.stringify(record));
+
+      certShareText =
+        `MAHALLE İTTİFAKI DİJİTAL SÖZLEŞME ONAYI (${ref13})\n` +
+        `İşletme: ${biz}\n` +
+        `Rol: ${roleLabel}\n` +
+        `Yetkili: ${auth}\n` +
+        `İletişim: ${contact}\n` +
+        `Bölge: ${city}\n` +
+        `Kapasite/Kota: ${quota}\n` +
+        `Zaman Damgası: ${timestamp}\n` +
+        `SHA-256 Mühür: ${shaHash.slice(0, 24)}...`;
+
+      document.getElementById("certRefCode").textContent = ref13;
+      document.getElementById("certBody").innerHTML = `
+        <div><strong>İşletme / Marka:</strong> ${biz}</div>
+        <div><strong>Rol:</strong> ${roleLabel}</div>
+        <div><strong>Yetkili:</strong> ${auth} (${contact})</div>
+        <div><strong>Bölge:</strong> ${city}</div>
+        <div><strong>Kapasite / Kota:</strong> ${quota}</div>
+        <div><strong>Dorytimer Zaman Damgası:</strong> ${timestamp}</div>
+        <div style="margin-top:6px;"><strong>Dijital İmza:</strong><br/><img src="${sigDataUrl}" class="sig-preview" alt="Dijital İmza"/></div>
+        <div class="hash-line">SHA-256: ${shaHash}</div>
+      `;
+
+      document.getElementById("btnSendWa").href = `https://wa.me/447882749099?text=${encodeURIComponent(certShareText)}`;
+      document.getElementById("btnSendMail").href = `mailto:atlas@atlasverse.co.uk?subject=${encodeURIComponent("Dijital Ortaklık Sertifikası - " + ref13)}&body=${encodeURIComponent(certShareText)}`;
+
+      document.getElementById("onboardingFormCard").classList.add("hidden");
+      document.getElementById("certificateCard").classList.remove("hidden");
+    }
+
+    function copyCertSummary() {
+      if (!certShareText) return;
+      navigator.clipboard.writeText(certShareText);
+      alert(lang === "tr" ? "Sertifika özeti kopyalandı!" : "Certificate summary copied!");
+    }
+
+    window.addEventListener("load", resizeCanvas);
+    window.addEventListener("resize", resizeCanvas);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

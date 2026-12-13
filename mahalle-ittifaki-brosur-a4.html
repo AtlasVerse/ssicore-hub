@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2e7d5b" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Mahalle İttifakı — A4 Ortaklık Broşürü (Hadibill.com & Hadibil.com)</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf3ee;
+      --text: #16261f;
+      --muted: #556b60;
+      --primary: #2e7d5b;
+      --border: #cde0d6;
+    }
+
+    [data-theme="lady"] {
+      --bg: #f8f4fb;
+      --surface: #ffffff;
+      --surface-alt: #f1e6fa;
+      --text: #241333;
+      --muted: #694d80;
+      --primary: #8a2be2;
+      --border: #dec7f5;
+    }
+
+    [data-theme="boy"] {
+      --bg: #f2f5fb;
+      --surface: #ffffff;
+      --surface-alt: #e4ecfa;
+      --text: #0d1b36;
+      --muted: #495d82;
+      --primary: #10429e;
+      --border: #c5d6f5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23888888' stroke-opacity='0.10' stroke-width='1.2'%3E%3Cpolygon points='28,2 54,17 54,47 28,62 2,47 2,17'/%3E%3Cpolygon points='28,50 54,65 54,95 28,110 2,95 2,65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 56px 97px;
+    }
+
+    .toolbar {
+      position: relative;
+      z-index: 2;
+      max-width: 210mm;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active { background: var(--primary); color: #fff; }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    /* A4 Sheet Container */
+    .a4-sheet {
+      position: relative;
+      z-index: 1;
+      max-width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #16261f;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16mm 15mm;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sheet-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2.5px solid var(--primary);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .hex-badge {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 18px;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    .motto-strip {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .two-col { grid-template-columns: 1fr; }
+      .a4-sheet { padding: 18px; min-height: auto; }
+    }
+
+    .info-panel {
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+    }
+
+    .info-panel h3 {
+      color: var(--primary);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .info-panel ul {
+      padding-left: 16px;
+      font-size: 0.82rem;
+      line-height: 1.5;
+    }
+
+    .cycle-box {
+      border: 1.5px solid var(--primary);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .cycle-box h3 {
+      font-size: 0.92rem;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .cycle-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 0.78rem;
+    }
+
+    .step-item {
+      background: var(--surface-alt);
+      padding: 8px;
+      border-radius: 8px;
+      line-height: 1.4;
+    }
+
+    .sign-area {
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--bg);
+      font-size: 0.8rem;
+    }
+
+    .sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .line-field {
+      border-bottom: 1px solid #889990;
+      padding: 6px 0 3px;
+      color: #4a5d54;
+    }
+
+    .sheet-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      body::before, .toolbar { display: none !important; }
+      .a4-sheet {
+        box-shadow: none;
+        border: none;
+        border-radius: 0;
+        margin: 0;
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 14mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div style="display:flex; gap:6px; align-items:center;">
+      <div class="pill-group">
+        <button class="pill-btn active" onclick="setTheme('cagla', this)">Çağla</button>
+        <button class="pill-btn" onclick="setTheme('lady', this)">Lady</button>
+        <button class="pill-btn" onclick="setTheme('boy', this)">Boy</button>
+      </div>
+      <div class="pill-group">
+        <button class="pill-btn active" id="btnTr" onclick="setLang('tr')">TR</button>
+        <button class="pill-btn" id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+    <button class="btn-print" onclick="window.print()" id="printLabel">🖨️ A4 Yazdır / PDF Kaydet</button>
+  </div>
+
+  <div class="a4-sheet">
+    <div>
+      <div class="sheet-header">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div class="hex-badge">HB</div>
+          <div>
+            <h1 style="font-size:1.25rem; font-weight:900;" id="docTitle">MAHALLE İTTİFAKI ORTAKLIK BROŞÜRÜ</h1>
+            <div style="font-size:0.8rem; color:var(--muted);" id="docSub">Hadibill.com & Hadibil.com • Faizsiz, Sıfır İsraf Yerel Dayanışma Ağı</div>
+          </div>
+        </div>
+        <div style="text-align:right; font-family:monospace; font-size:0.78rem;">
+          <strong style="color:var(--primary);">SSICORE • REF-13</strong><br/>
+          <span>30 GÜN ÜCRETSİZ PİLOT</span>
+        </div>
+      </div>
+
+      <div class="motto-strip" id="docMotto">
+        "İhtiyacıma evet, yetere evet, israfa hayır." — Kafe ve Yerel Esnaf Arasında Döngüsel Müşteri Köprüsü
+      </div>
+
+      <div class="two-col">
+        <div class="info-panel">
+          <h3 id="cafeTitle">☕ Mahalle Kafeleri İçin (Hadibill.com)</h3>
+          <ul id="cafeList">
+            <li><strong>Masa QR Kolaylığı:</strong> Kalabalık masalarda her müşteri kendi içtiğini seçip saniyeler içinde adil hesap bölüşümü yapar.</li>
+            <li><strong>Yeni Müşteri Akışı:</strong> Mahalledeki kuruyemişçi ve bahçe dükkanlarından alışveriş yapan komşular ikram kahve çekiyle kafenize gelir.</li>
+            <li><strong>Kasaya Tam Tahsilat:</strong> Ödemeler doğrudan kendi kasanızdan alınır; borç, kredi veya faiz sistemi bulunmaz.</li>
+          </ul>
+        </div>
+
+        <div class="info-panel">
+          <h3 id="makerTitle">🌰 Yerel Üretici & Esnaf İçin (Hadibil.com)</h3>
+          <ul id="makerList">
+            <li><strong>3 Soruda Ürün Tanıtımı:</strong> Kafeden çıkan müşteriler taze kavrulmuş ürününüzü 3 kısa soruyla tanır ve dükkanınıza gelir.</li>
+            <li><strong>Günlük Kota Kontrolü:</strong> İsrafı önlemek için günlük kaç müşteriye %10–%15 indirim vereceğinizi tek tuşla belirlersiniz.</li>
+            <li><strong>Tek Tuşla Doğrulama:</strong> Müşterinin gösterdiği REF-13 kodunu telefonunuzdan anında onaylayıp kapatırsınız.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cycle-box">
+        <h3 id="cycleTitle">🔄 3 Adımda Döngüsel Mahalle Ekonomisi</h3>
+        <div class="cycle-steps" id="cycleSteps">
+          <div class="step-item"><strong>1. Adım (Kafe Masası):</strong> Müşteri Hadibill QR ile hesabını bölüşür ve çıkışta yerel üretici keşif davetiyesi alır.</div>
+          <div class="step-item"><strong>2. Adım (Bilgi & Ödül):</strong> Hadibil.com'da 3 yerel ürün sorusunu bilen komşuya üretici dükkanı için %10–%15 indirim bileti açılır.</div>
+          <div class="step-item"><strong>3. Adım (Esnaf & Dönüş):</strong> Esnaf kodu tek tuşla kapatır; alışveriş sonrası müşteriye kafede ikram kahve hakkı tanımlanır.</div>
+        </div>
+      </div>
+
+      <div class="sign-area">
+        <strong style="color:var(--primary);" id="signTitle">✍️ Kurucu Mahalle Ortağı Katılım Mutabakatı (30 Gün Ücretsiz Deneme)</strong>
+        <p style="margin-top:4px; color:#4a5d54;" id="signDesc">
+          İşletmemiz; şeffaf, faizsiz ve israf karşıtı Mahalle İttifakı ilkeleri çerçevesinde 30 günlük ücretsiz pilot programa katılmayı onaylar.
+        </p>
+        <div class="sign-grid">
+          <div class="line-field" id="fBiz">İşletme / Marka Adı:</div>
+          <div class="line-field" id="fAuth">Yetkili Adı Soyadı:</div>
+          <div class="line-field" id="fPhone">WhatsApp / E-posta:</div>
+          <div class="line-field" id="fQuota">Masa Sayısı / Günlük Kota:</div>
+          <div class="line-field" id="fDate">Tarih & REF-13 Kodu:</div>
+          <div class="line-field" id="fSign">Yetkili Kaşe / İmza:</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sheet-footer">
+      <span><strong>AtlasVerse Digitalia Group Ltd</strong> • Hadibill.com & Hadibil.com</span>
+      <span>Online Başvuru & Destek: <strong>atlas@atlasverse.co.uk</strong></span>
+    </div>
+  </div>
+
+  <script>
+    function setTheme(theme, btn) {
+      document.documentElement.setAttribute("data-theme", theme);
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function setLang(l) {
+      document.getElementById("btnTr").classList.toggle("active", l === "tr");
+      document.getElementById("btnEn").classList.toggle("active", l === "en");
+
+      if (l === "en") {
+        document.getElementById("printLabel").textContent = "🖨️ Print A4 / Save PDF";
+        document.getElementById("docTitle").textContent = "NEIGHBOURHOOD ALLIANCE PARTNER BROCHURE";
+        document.getElementById("docSub").textContent = "Hadibill.com & Hadibil.com • Interest-Free, Zero-Waste Local Trade Network";
+        document.getElementById("docMotto").textContent = '"Yes to my need, yes to enough, no to waste." — Circular Foot-Traffic Bridge Between Cafés & Local Makers';
+        document.getElementById("cafeTitle").textContent = "☕ For Neighbourhood Cafés (Hadibill.com)";
+        document.getElementById("cafeList").innerHTML = `
+          <li><strong>Instant Table QR Splitting:</strong> Group guests pick their own items and settle bills fairly in seconds.</li>
+          <li><strong>Returning Local Footfall:</strong> Neighbours shopping at local roasters and farm shops return with a complimentary coffee voucher.</li>
+          <li><strong>Direct Till Collection:</strong> You collect payments directly at your till with zero debt, credit, or interest.</li>
+        `;
+        document.getElementById("makerTitle").textContent = "🌰 For Local Makers & Grocers (Hadibil.com)";
+        document.getElementById("makerList").innerHTML = `
+          <li><strong>3-Question Product Discovery:</strong> Café guests learn about your artisan goods via 3 quick questions and visit your shop.</li>
+          <li><strong>Daily Anti-Waste Quotas:</strong> Control your daily 10%–15% voucher limit anytime to prevent overproduction or waste.</li>
+          <li><strong>One-Tap Verification:</strong> Verify and close customer REF-13 codes on your phone in one tap.</li>
+        `;
+        document.getElementById("cycleTitle").textContent = "🔄 3-Step Circular Neighbourhood Loop";
+        document.getElementById("cycleSteps").innerHTML = `
+          <div class="step-item"><strong>Step 1 (Café Table):</strong> Guests split their bill via Hadibill QR and unlock a local maker discovery invite.</div>
+          <div class="step-item"><strong>Step 2 (Quiz & Reward):</strong> Answering 3 local craft questions on Hadibil.com unlocks a 10%–15% shop voucher.</div>
+          <div class="step-item"><strong>Step 3 (Shop & Return):</strong> The maker closes the code in one tap, granting a return coffee treat at the café.</div>
+        `;
+        document.getElementById("signTitle").textContent = "✍️ Founding Neighbourhood Partner Charter (30-Day Free Pilot)";
+        document.getElementById("signDesc").textContent = "Our business joins the 30-day free pilot under the transparent, interest-free, zero-waste Neighbourhood Alliance principles.";
+        document.getElementById("fBiz").textContent = "Business / Brand Name:";
+        document.getElementById("fAuth").textContent = "Authorised Representative:";
+        document.getElementById("fPhone").textContent = "WhatsApp / Email:";
+        document.getElementById("fQuota").textContent = "Table Count / Daily Quota:";
+        document.getElementById("fDate").textContent = "Date & REF-13 Code:";
+        document.getElementById("fSign").textContent = "Authorised Stamp / Signature:";
+      } else {
+        location.reload();
+      }
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "name": "Hadibill & Hadibil — Mahalle İttifakı",
+  "short_name": "Hadibill",
+  "description": "Masadan adil QR hesap bölüşme, yerel üretici keşfi ve REF-13 esnaf doğrulama ağı.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f8f6",
+  "theme_color": "#2e7d5b",
+  "lang": "tr",
+  "categories": ["finance", "food", "business", "lifestyle"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23f4f8f6'/%3E%3Cpolygon points='256,42 442,149 442,363 256,470 70,363 70,149' fill='%232e7d5b'/%3E%3Ctext x='256' y='296' font-family='sans-serif' font-size='168' font-weight='900' fill='%23ffffff' text-anchor='middle'%3EHB%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Esnaf Kod Doğrulama",
+      "short_name": "Esnaf REF-13",
+      "description": "Tezgah başı müşteri indirim kodu doğrulama ekranı",
+      "url": "/esnaf-dogrulama.html"
+    },
+    {
+      "name": "Online Ortaklık Başvurusu",
+      "short_name": "İttifaka Katıl",
+      "description": "Kafe ve yerel üretici dijital kayıt portalı",
+      "url": "/mahalle-ittifaki-dijital.html"
+    }
+  ]
+}

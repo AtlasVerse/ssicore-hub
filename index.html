@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2e7d5b" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Hadibill.com & Hadibil.com — Mahalle İttifakı & SSICORE Ekosistemi</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf3ee;
+      --text: #16261f;
+      --muted: #556b60;
+      --primary: #2e7d5b;
+      --primary-glow: rgba(46, 125, 91, 0.22);
+      --border: #cde0d6;
+    }
+
+    [data-theme="lady"] {
+      --bg: #f8f4fb;
+      --surface: #ffffff;
+      --surface-alt: #f1e6fa;
+      --text: #241333;
+      --muted: #694d80;
+      --primary: #8a2be2;
+      --primary-glow: rgba(138, 43, 226, 0.28);
+      --border: #dec7f5;
+    }
+
+    [data-theme="boy"] {
+      --bg: #f2f5fb;
+      --surface: #ffffff;
+      --surface-alt: #e4ecfa;
+      --text: #0d1b36;
+      --muted: #495d82;
+      --primary: #10429e;
+      --primary-glow: rgba(16, 66, 158, 0.25);
+      --border: #c5d6f5;
+    }
+
+    [data-mode="dark"] {
+      --bg: #0c1210;
+      --surface: #141e1b;
+      --surface-alt: #1b2824;
+      --text: #edf5f1;
+      --muted: #98b0a5;
+      --border: #263832;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23888888' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpolygon points='28,2 54,17 54,47 28,62 2,47 2,17'/%3E%3Cpolygon points='28,50 54,65 54,95 28,110 2,95 2,65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 56px 97px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .logo-hex {
+      width: 44px;
+      height: 44px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    .brand h1 { font-size: 1.12rem; font-weight: 900; }
+    .brand span { font-size: 0.73rem; color: var(--muted); display: block; }
+
+    .controls { display: flex; align-items: center; gap: 6px; }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active { background: var(--primary); color: #fff; }
+
+    .circle-btn {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1.5px solid var(--primary);
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 26px var(--primary-glow);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-card h2 { font-size: 1.25rem; line-height: 1.3; margin-bottom: 8px; }
+    .hero-card p { font-size: 0.86rem; color: var(--muted); line-height: 1.5; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+
+    .card h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ref-badge {
+      font-family: monospace;
+      background: var(--bg);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    label { display: block; font-size: 0.76rem; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    input:focus { border-color: var(--primary); }
+
+    .result-banner {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .quiz-q {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-q p { font-size: 0.84rem; font-weight: 700; margin-bottom: 8px; }
+
+    .opt-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .opt-btn {
+      flex: 1;
+      min-width: 90px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .opt-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 14px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px var(--primary-glow);
+    }
+
+    .portal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .portal-grid { grid-template-columns: 1fr; }
+    }
+
+    .portal-card {
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: block;
+    }
+
+    .portal-card strong { display: block; font-size: 0.9rem; color: var(--primary); margin-bottom: 4px; }
+    .portal-card span { font-size: 0.77rem; color: var(--muted); line-height: 1.4; display: block; }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px 44px;
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <header>
+      <div class="brand">
+        <div class="logo-hex">HB</div>
+        <div>
+          <h1>Hadibill & Hadibil</h1>
+          <span>Mahalle İttifakı • SSICORE • CLOUDAEFRE</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="pill-group">
+          <button class="pill-btn active" onclick="setTheme('cagla', this)">Çağla</button>
+          <button class="pill-btn" onclick="setTheme('lady', this)">Lady</button>
+          <button class="pill-btn" onclick="setTheme('boy', this)">Boy</button>
+        </div>
+        <button class="circle-btn" id="langBtn" onclick="toggleLang()">EN</button>
+        <button class="circle-btn" onclick="toggleMode()" title="Gece / Gündüz">◐</button>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <div class="hero-card">
+      <div class="hero-badge" id="heroBadge">AtlasVerse Digitalia Group Ltd • Türkiye</div>
+      <h2 id="heroTitle">İhtiyacıma Evet, Yetere Evet, İsrafa Hayır.</h2>
+      <p id="heroDesc">
+        Masada adil hesap paylaşımı, 3 soruluk yerel ürün bilgi yarışmasıyla %15'e varan esnaf avantajı ve komisyonsuz Mahalle İttifakı ağı tek çatı altında.
+      </p>
+    </div>
+
+    <!-- SEFER TASI BILL SPLITTER -->
+    <div class="card">
+      <h3>
+        <span id="splitTitle">🍱 Sefer Tası & Masa Hesap Paylaşımı</span>
+        <span class="ref-badge">ADİL PAYLAŞIM</span>
+      </h3>
+      <div class="split-grid">
+        <div>
+          <label id="lblTotal">Toplam Tutar (₺)</label>
+          <input type="number" id="billTotal" value="600" min="1" oninput="calcSplit()" />
+        </div>
+        <div>
+          <label id="lblPeople">Kişi Sayısı</label>
+          <input type="number" id="billPeople" value="3" min="1" oninput="calcSplit()" />
+        </div>
+      </div>
+      <div class="result-banner">
+        <span id="lblPerPerson">Kişi Başı Pay:</span>
+        <strong style="color:var(--primary); font-size:1.08rem;" id="perPersonVal">200,00 ₺</strong>
+      </div>
+    </div>
+
+    <!-- HADIBIL 3-QUESTION QUIZ -->
+    <div class="card">
+      <h3>
+        <span id="quizTitle">🧠 Hadibil 3 Soruluk Mahalle Bilmecesi</span>
+        <span class="ref-badge">2X / 3X ÖDÜL</span>
+      </h3>
+
+      <div class="quiz-q" data-correct="1">
+        <p>1. Sıfır atık ilkesiyle kullanılmış kahve telveleri hangi alanda yeniden değerlendirilir?</p>
+        <div class="opt-row">
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 0)">Plastik üretimi</button>
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 1)">Doğal peeling & kompost</button>
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 2)">Cam boyama</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-correct="0">
+        <p>2. Geleneksel tarhana ve kuru yemişlerin israf edilmeden saklanmasında en sağlıklı yöntem nedir?</p>
+        <div class="opt-row">
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 0)">Bez kese & serin kuru ortam</button>
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 1)">Güneş altında açık poşet</button>
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 2)">Nemli kapalı kutu</button>
+        </div>
+      </div>
+
+      <div class="quiz-q" data-correct="2">
+        <p>3. Gerçek ham balın kristalize olması (şekerlenmesi) neyi gösterir?</p>
+        <div class="opt-row">
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 0)">Bozulduğunu</button>
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 1)">Katkılı olduğunu</button>
+          <button type="button" class="opt-btn" onclick="pickOpt(this, 2)">Doğal ve işlem görmediğini</button>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="evaluateQuiz()">Cevapları Kontrol Et & REF-13 Kodu Al</button>
+      <div id="quizResult" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- ECOSYSTEM PORTALS -->
+    <div class="card">
+      <h3>
+        <span>🧭 Mahalle İttifakı & Yönetim Kapıları</span>
+        <span class="ref-badge">SSICORE HUB</span>
+      </h3>
+      <div class="portal-grid">
+        <a href="esnaf-dogrulama.html" class="portal-card">
+          <strong>🔍 Esnaf Kod Doğrulama</strong>
+          <span>Tezgahta veya kuryede REF-13 indirim kodunu sorgula ve tek tuşla kapat.</span>
+        </a>
+        <a href="mahalle-ittifaki-dijital.html" class="portal-card">
+          <strong>✍️ Esnaf & Üretici Başvurusu</strong>
+          <span>Mahalle İttifakı'na katıl, parmakla dijital imza at ve anında mühürle.</span>
+        </a>
+        <a href="mahalle-ittifaki-brosur-a4.html" class="portal-card">
+          <strong>🖨️ A4 Ortaklık Broşürü</strong>
+          <span>Esnaf ziyaretleri için iki dilli (TR/EN) yazdırılabilir tanıtım ve başvuru formu.</span>
+        </a>
+        <a href="admin-dashboard.html" class="portal-card">
+          <strong>🛡️ Kurucu Yönetim Paneli</strong>
+          <span>İmzalı sözleşmeleri, kapanan biletleri ve Supabase bağlantısını yönet.</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- SSICORE UNIVERSAL BRIDGE WIDGET -->
+    <div id="ssicore-widget"></div>
+
+    <footer>
+      <div><strong>Hadibill.com & Hadibil.com</strong> — "Yetere evet, stoğa hayır, israfa hayır."</div>
+      <div style="margin-top:6px;">
+        AtlasVerse Digitalia Group Ltd (London, UK • Türkiye) •
+        <a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a> •
+        <a href="#top">Başa Dön ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı Çık">↑</button>
+
+  <script src="./ssicore-bridge.js" data-brand="HADIBILL" data-container="Sefer Tası"></script>
+  <script>
+    let curLang = "tr";
+
+    function setTheme(theme, btn) {
+      document.documentElement.setAttribute("data-theme", theme);
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function toggleMode() {
+      const cur = document.documentElement.getAttribute("data-mode");
+      document.documentElement.setAttribute("data-mode", cur === "light" ? "dark" : "light");
+    }
+
+    function toggleLang() {
+      curLang = curLang === "tr" ? "en" : "tr";
+      document.getElementById("langBtn").textContent = curLang === "tr" ? "EN" : "TR";
+      if (curLang === "en") {
+        document.getElementById("heroTitle").textContent = "Yes to My Need, Yes to Enough, No to Waste.";
+        document.getElementById("heroDesc").textContent = "Fair table bill splitting, instant REF-13 local merchant rewards via 3-question trivia, and zero-waste neighborhood commerce across Türkiye and the UK.";
+        document.getElementById("splitTitle").textContent = "🍱 Sefer Tası Fair Bill Splitter";
+        document.getElementById("lblTotal").textContent = "Total Amount";
+        document.getElementById("lblPeople").textContent = "People";
+        document.getElementById("lblPerPerson").textContent = "Per Person:";
+      } else {
+        document.getElementById("heroTitle").textContent = "İhtiyacıma Evet, Yetere Evet, İsrafa Hayır.";
+        document.getElementById("heroDesc").textContent = "Masada adil hesap paylaşımı, 3 soruluk yerel ürün bilgi yarışmasıyla %15'e varan esnaf avantajı ve komisyonsuz Mahalle İttifakı ağı tek çatı altında.";
+        document.getElementById("splitTitle").textContent = "🍱 Sefer Tası & Masa Hesap Paylaşımı";
+        document.getElementById("lblTotal").textContent = "Toplam Tutar (₺)";
+        document.getElementById("lblPeople").textContent = "Kişi Sayısı";
+        document.getElementById("lblPerPerson").textContent = "Kişi Başı Pay:";
+      }
+    }
+
+    function calcSplit() {
+      const total = parseFloat(document.getElementById("billTotal").value) || 0;
+      const people = Math.max(1, parseInt(document.getElementById("billPeople").value) || 1);
+      const each = (total / people).toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById("perPersonVal").textContent = `${each} ₺`;
+    }
+
+    function pickOpt(btn, idx) {
+      const parent = btn.closest(".quiz-q");
+      parent.setAttribute("data-picked", idx);
+      parent.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function evaluateQuiz() {
+      const questions = document.querySelectorAll(".quiz-q");
+      let score = 0;
+      questions.forEach(q => {
+        if (q.getAttribute("data-picked") === q.getAttribute("data-correct")) score++;
+      });
+
+      const box = document.getElementById("quizResult");
+      if (score < 2) {
+        box.innerHTML = `<div class="result-banner" style="color:#c53030;">Skorunuz: ${score}/3 — İndirim kodu için en az 2 soruyu doğru yanıtlamalısınız.</div>`;
+        return;
+      }
+
+      const tier = score === 3 ? "3X" : "2X";
+      const pct = score === 3 ? "%15" : "%10";
+      const rand4 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const code = `HADIBILL-SEFERTASI-${rand4}-${tier}`;
+
+      box.innerHTML = `
+        <div class="result-banner" style="flex-direction:column; gap:8px; text-align:center; border-color:var(--primary);">
+          <div style="color:var(--primary);">🎉 Tebrikler! ${score}/3 Doğru ile ${pct} İndirim Kazandınız</div>
+          <div style="font-family:monospace; font-size:1.05rem; color:var(--primary);">${code}</div>
+          <a href="esnaf-dogrulama.html?code=${encodeURIComponent(code)}" style="
+            display:inline-block;
+            background:var(--primary);
+            color:#fff;
+            text-decoration:none;
+            padding:8px 14px;
+            border-radius:10px;
+            font-size:0.8rem;
+          ">🔍 Esnaf Ekranında Doğrula →</a>
+        </div>
+      `;
+    }
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="cagla" data-mode="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#2e7d5b" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Mahalle İttifakı — Kurucu Yönetim & Kontrol Paneli (SSICORE • REF-13)</title>
+  <style>
+    :root {
+      --bg: #f4f8f6;
+      --surface: #ffffff;
+      --surface-alt: #eaf3ee;
+      --text: #16261f;
+      --muted: #556b60;
+      --primary: #2e7d5b;
+      --primary-glow: rgba(46, 125, 91, 0.22);
+      --border: #cde0d6;
+      --danger: #c53030;
+    }
+
+    [data-theme="lady"] {
+      --bg: #f8f4fb;
+      --surface: #ffffff;
+      --surface-alt: #f1e6fa;
+      --text: #241333;
+      --muted: #694d80;
+      --primary: #8a2be2;
+      --primary-glow: rgba(138, 43, 226, 0.28);
+      --border: #dec7f5;
+    }
+
+    [data-theme="boy"] {
+      --bg: #f2f5fb;
+      --surface: #ffffff;
+      --surface-alt: #e4ecfa;
+      --text: #0d1b36;
+      --muted: #495d82;
+      --primary: #10429e;
+      --primary-glow: rgba(16, 66, 158, 0.25);
+      --border: #c5d6f5;
+    }
+
+    [data-mode="dark"] {
+      --bg: #0c1210;
+      --surface: #141e1b;
+      --surface-alt: #1b2824;
+      --text: #edf5f1;
+      --muted: #98b0a5;
+      --border: #263832;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97' viewBox='0 0 56 97'%3E%3Cg fill='none' stroke='%23888888' stroke-opacity='0.11' stroke-width='1.2'%3E%3Cpolygon points='28,2 54,17 54,47 28,62 2,47 2,17'/%3E%3Cpolygon points='28,50 54,65 54,95 28,110 2,95 2,65'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 56px 97px;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 24px var(--primary-glow);
+      margin-bottom: 16px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .logo-hex {
+      width: 42px;
+      height: 42px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 16px;
+      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+    }
+
+    .brand h1 { font-size: 1.12rem; font-weight: 800; }
+    .brand span { font-size: 0.74rem; color: var(--muted); display: block; }
+
+    .controls { display: flex; align-items: center; gap: 6px; }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-btn.active { background: var(--primary); color: #fff; }
+
+    .circle-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+    }
+
+    .kpi-title { font-size: 0.76rem; font-weight: 700; color: var(--muted); }
+    .kpi-val { font-size: 1.55rem; font-weight: 900; color: var(--primary); margin-top: 4px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+    }
+
+    .card h2 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ref-badge {
+      font-family: monospace;
+      background: var(--bg);
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      flex: 1;
+      min-width: 140px;
+      text-decoration: none;
+      text-align: center;
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .row-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-outline {
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 560px) {
+      .input-row { grid-template-columns: 1fr; }
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 10px 42px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    footer a { color: var(--primary); text-decoration: none; font-weight: 700; }
+
+    .scroll-top {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 14px var(--primary-glow);
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <header>
+      <div class="brand">
+        <div class="logo-hex">HB</div>
+        <div>
+          <h1>Kurucu Yönetim & Kontrol Paneli</h1>
+          <span>AtlasVerse Digitalia Group Ltd • SSICORE • CLOUDAEFRE</span>
+        </div>
+      </div>
+      <div class="controls">
+        <div class="pill-group">
+          <button class="pill-btn active" onclick="setTheme('cagla', this)">Çağla</button>
+          <button class="pill-btn" onclick="setTheme('lady', this)">Lady</button>
+          <button class="pill-btn" onclick="setTheme('boy', this)">Boy</button>
+        </div>
+        <button class="circle-btn" onclick="toggleMode()" title="Gece / Gündüz">◐</button>
+      </div>
+    </header>
+
+    <!-- QUICK MODULE LAUNCHER -->
+    <div class="card">
+      <h2>
+        <span>🧭 Ekosistem Modülleri (Hızlı Geçiş)</span>
+        <span class="ref-badge">REF-13 AKTİF</span>
+      </h2>
+      <div class="nav-pills">
+        <a href="esnaf-dogrulama.html" class="nav-link">🔍 Esnaf Kod Doğrulama</a>
+        <a href="mahalle-ittifaki-dijital.html" class="nav-link">✍️ Dijital İmza Portalı</a>
+        <a href="mahalle-ittifaki-brosur-a4.html" class="nav-link">🖨️ A4 Ortaklık Broşürü</a>
+      </div>
+    </div>
+
+    <!-- KPI METRICS -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">İmzalı Ortaklık Sözleşmesi</div>
+        <div class="kpi-val" id="kpiContracts">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Kapatılan Esnaf Biletleri</div>
+        <div class="kpi-val" id="kpiRedeemed">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Teslimdex İtibar Endeksi</div>
+        <div class="kpi-val">%100</div>
+      </div>
+    </div>
+
+    <!-- SIGNED PARTNER CONTRACTS -->
+    <div class="card">
+      <h2>
+        <span>📜 Dijital İmzalı Mahalle Ortakları</span>
+        <button class="btn-outline" onclick="exportAllJson()">📥 JSON Yedek İndir</button>
+      </h2>
+      <div id="contractsList"></div>
+    </div>
+
+    <!-- REDEEMED MERCHANT VOUCHERS -->
+    <div class="card">
+      <h2>
+        <span>🔒 Esnaf Tezgahında Kapatılan REF-13 Biletleri</span>
+        <span class="ref-badge">DORYTIMER LEDGER</span>
+      </h2>
+      <div id="vouchersList"></div>
+    </div>
+
+    <!-- SUPABASE CLOUD CONNECTION CONFIG -->
+    <div class="card">
+      <h2>
+        <span>☁️ Supabase Canlı Veritabanı Bağlantısı</span>
+        <span class="ref-badge" id="dbStatusBadge">YEREL MOD</span>
+      </h2>
+      <div class="input-row">
+        <input type="text" id="sbUrl" placeholder="Supabase Project URL (https://xxx.supabase.co)" />
+        <input type="password" id="sbKey" placeholder="Supabase Anon Public Key" />
+      </div>
+      <button class="btn-sm" onclick="saveSupabaseConfig()">Bağlantı Bilgilerini Kaydet</button>
+    </div>
+
+    <footer>
+      <div><strong>Hadibill.com & Hadibil.com</strong> — "İhtiyacıma evet, yetere evet, israfa hayır."</div>
+      <div style="margin-top:6px;">
+        Kurumsal Destek: <a href="mailto:atlas@atlasverse.co.uk">atlas@atlasverse.co.uk</a> |
+        <a href="#top">Başa Dön ↑</a>
+      </div>
+    </footer>
+  </div>
+
+  <button class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Yukarı Çık">↑</button>
+
+  <script>
+    function setTheme(theme, btn) {
+      document.documentElement.setAttribute("data-theme", theme);
+      btn.parentElement.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function toggleMode() {
+      const cur = document.documentElement.getAttribute("data-mode");
+      document.documentElement.setAttribute("data-mode", cur === "light" ? "dark" : "light");
+    }
+
+    function loadDashboardData() {
+      const contracts = [];
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith("hadibill_contract_")) {
+          try {
+            contracts.push(JSON.parse(localStorage.getItem(key)));
+          } catch (e) {}
+        }
+      }
+
+      const redeemed = JSON.parse(localStorage.getItem("hadibill_merchant_redeemed") || "[]");
+
+      document.getElementById("kpiContracts").textContent = contracts.length;
+      document.getElementById("kpiRedeemed").textContent = redeemed.length;
+
+      const cBox = document.getElementById("contractsList");
+      if (contracts.length === 0) {
+        cBox.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">Henüz dijital imzalı ortaklık kaydı bulunmuyor. Dijital İmza Portalı'ndan test kaydı oluşturabilirsiniz.</p>`;
+      } else {
+        cBox.innerHTML = contracts.map(c => `
+          <div class="row-item">
+            <div>
+              <strong>${c.biz}</strong> <span class="ref-badge">${c.ref13}</span>
+              <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">
+                ${c.roleLabel} • Yetkili: ${c.auth} (${c.contact}) • ${c.city}
+              </div>
+              <div style="font-size:0.74rem; color:var(--primary); margin-top:2px;">
+                Kota: ${c.quota} • SHA-256: ${c.shaHash ? c.shaHash.slice(0, 18) + "..." : "Mühürlü"}
+              </div>
+            </div>
+            <span class="ref-badge">ONAYLI</span>
+          </div>
+        `).join("");
+      }
+
+      const vBox = document.getElementById("vouchersList");
+      if (redeemed.length === 0) {
+        vBox.innerHTML = `<p style="font-size:0.84rem; color:var(--muted);">Henüz esnaf ekranında kapatılan bir kod bulunmuyor.</p>`;
+      } else {
+        vBox.innerHTML = redeemed.map(v => `
+          <div class="row-item">
+            <div>
+              <strong>${v.code}</strong>
+              <div style="font-size:0.78rem; color:var(--muted); margin-top:2px;">${v.benefit} • Saat: ${v.closedAt}</div>
+            </div>
+            <span class="ref-badge">${v.seal}</span>
+          </div>
+        `).join("");
+      }
+
+      const savedUrl = localStorage.getItem("hadibill_sb_url") || "";
+      const savedKey = localStorage.getItem("hadibill_sb_key") || "";
+      if (savedUrl) {
+        document.getElementById("sbUrl").value = savedUrl;
+        document.getElementById("dbStatusBadge").textContent = "BAĞLI";
+      }
+      if (savedKey) document.getElementById("sbKey").value = savedKey;
+    }
+
+    function saveSupabaseConfig() {
+      const url = document.getElementById("sbUrl").value.trim();
+      const key = document.getElementById("sbKey").value.trim();
+      localStorage.setItem("hadibill_sb_url", url);
+      localStorage.setItem("hadibill_sb_key", key);
+      document.getElementById("dbStatusBadge").textContent = url ? "BAĞLI" : "YEREL MOD";
+      alert("Supabase bağlantı ayarları kaydedildi.");
+    }
+
+    function exportAllJson() {
+      const dump = {
+        exportedAt: new Date().toISOString(),
+        contracts: [],
+        redeemed: JSON.parse(localStorage.getItem("hadibill_merchant_redeemed") || "[]")
+      };
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.startsWith("hadibill_contract_")) {
+          dump.contracts.push(JSON.parse(localStorage.getItem(k)));
+        }
+      }
+      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `mahalle-ittifaki-yedek-${Date.now()}.json`;
+      a.click();
+    }
+
+    window.addEventListener("load", loadDashboardData);
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
